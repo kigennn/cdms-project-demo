@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CDMS Demo | GitHub Pages</title>
+  <meta
+    name="description"
+    content="Static GitHub Pages demo for the Car Dealership Management System project."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <!-- Static GitHub Pages shell for showcasing the PHP/MySQL project. -->
+  <header class="site-header">
+    <div class="shell header-shell">
+      <a class="brand" href="#top">CDMS Demo</a>
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="#catalog">Cars</a>
+        <a href="#viewer">Specs</a>
+        <a href="#alternatives">Alternatives</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero introduces the Pages demo and sets expectations around static hosting. -->
+    <section class="hero-section">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">GitHub Pages Demo</p>
+          <h1>Browse available cars, compare specs, and explore alternatives.</h1>
+          <p class="hero-text">
+            This is a static preview of the Car Dealership Management System. The full
+            purchase flow, login, admin tools, and database features continue to run in
+            the PHP/XAMPP version.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#catalog">Browse Cars</a>
+            <a class="button button-secondary" href="https://github.com/kigennn/cdms_project">View Repository</a>
+          </div>
+          <ul class="hero-points">
+            <li>Responsive catalog view</li>
+            <li>Specs panel with drivetrain and engine details</li>
+            <li>Recommendations by brand, price range, and cheaper options</li>
+          </ul>
+        </div>
+
+        <!-- Hero summary card gives the user an at-a-glance overview. -->
+        <aside class="hero-panel" aria-label="Demo summary">
+          <div class="summary-card">
+            <p class="summary-label">Sample Stock</p>
+            <p class="summary-value" id="stock-count">4 Cars</p>
+          </div>
+          <div class="summary-grid">
+            <div class="summary-card">
+              <p class="summary-label">Brands</p>
+              <p class="summary-value" id="brand-count">4</p>
+            </div>
+            <div class="summary-card">
+              <p class="summary-label">Powertrains</p>
+              <p class="summary-value">Fuel, Hybrid</p>
+            </div>
+            <div class="summary-card">
+              <p class="summary-label">Seat Options</p>
+              <p class="summary-value">4, 5, 7</p>
+            </div>
+            <div class="summary-card">
+              <p class="summary-label">Price Range</p>
+              <p class="summary-value">KES 980k - 3.35M</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- The catalog section is populated from JavaScript demo data. -->
+    <section class="catalog-section" id="catalog">
+      <div class="shell section-header">
+        <div>
+          <p class="section-label">Available Cars</p>
+          <h2>Pick a vehicle to inspect its specs.</h2>
+        </div>
+        <p class="section-note">
+          Each card opens the viewer below and updates the recommendation rails.
+        </p>
+      </div>
+      <div class="shell">
+        <div class="catalog-grid" id="catalog-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- The viewer section updates when the user selects a vehicle card. -->
+    <section class="viewer-section" id="viewer">
+      <div class="shell viewer-grid">
+        <div class="gallery-panel">
+          <div class="panel-heading">
+            <p class="section-label">Photo Preview</p>
+            <h2 id="selected-name">Select a car</h2>
+          </div>
+          <div class="selected-image-frame">
+            <img id="selected-image" src="" alt="">
+          </div>
+          <div class="image-strip" id="image-strip" aria-label="Vehicle image selector"></div>
+          <p class="image-note">
+            This Pages demo uses the available sample showroom photo for each vehicle.
+          </p>
+        </div>
+
+        <div class="spec-panel">
+          <div class="panel-heading">
+            <p class="section-label">Selected Specs</p>
+            <h2 id="selected-title">Vehicle details</h2>
+          </div>
+          <p class="selected-summary" id="selected-summary">
+            Choose any car card to load its specifications here.
+          </p>
+          <div class="price-row">
+            <div>
+              <p class="price-label">Price</p>
+              <p class="price-value" id="selected-price">KES --</p>
+            </div>
+            <div>
+              <p class="price-label">Stock</p>
+              <p class="stock-badge" id="selected-stock">-- remaining</p>
+            </div>
+          </div>
+          <div class="spec-grid" id="spec-grid"></div>
+          <div class="demo-actions">
+            <button class="button button-primary" id="jump-alternatives" type="button">See Other Cars</button>
+            <a class="button button-secondary" href="https://github.com/kigennn/cdms_project">Open Source Code</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recommendation rails mirror the logic from the main app in a static way. -->
+    <section class="recommend-section" id="alternatives">
+      <div class="shell recommend-layout">
+        <div class="recommend-block">
+          <div class="panel-heading">
+            <p class="section-label">Same Brand</p>
+            <h2>Other cars from this maker</h2>
+          </div>
+          <div class="recommend-row" id="same-brand-row"></div>
+        </div>
+
+        <div class="recommend-block">
+          <div class="panel-heading">
+            <p class="section-label">Similar Budget</p>
+            <h2>Cars in a close price range</h2>
+          </div>
+          <div class="recommend-row" id="similar-price-row"></div>
+        </div>
+
+        <div class="recommend-block">
+          <div class="panel-heading">
+            <p class="section-label">Cheaper Options</p>
+            <h2>Lower-cost alternatives</h2>
+          </div>
+          <div class="recommend-row" id="cheaper-row"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
